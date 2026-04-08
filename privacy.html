@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Privacy information for Smart PDF for Normal People by LOOWZ STUDIO. How we handle your data on iPhone and iPad.">
+    <title>Privacy · Smart PDF for Normal People</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700&display=swap');
+
+        :root {
+            --paper: #f6f3ed;
+            --ink: #1c1917;
+            --ink-muted: #57534e;
+            --blue: #1e3a5f;
+            --accent: #b45309;
+            --border: rgba(28, 25, 23, 0.1);
+            --card: #fffcf7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            background: linear-gradient(180deg, #1a2f4a 0%, var(--blue) 100%);
+            color: #f5f5f4;
+            padding: 36px 22px 48px;
+        }
+
+        .page-header-inner {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            opacity: 0.75;
+            margin-bottom: 16px;
+        }
+
+        .breadcrumb a {
+            color: inherit;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .breadcrumb a:hover {
+            border-bottom-color: #fff;
+        }
+
+        .page-header h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: clamp(1.75rem, 4vw, 2.35rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .page-header .tagline {
+            font-size: 1rem;
+            opacity: 0.88;
+            max-width: 36em;
+        }
+
+        .layout {
+            max-width: 920px;
+            margin: -28px auto 0;
+            padding: 0 22px 72px;
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        @media (max-width: 720px) {
+            .layout {
+                grid-template-columns: 1fr;
+                margin-top: -20px;
+            }
+
+            aside.toc {
+                position: static !important;
+            }
+        }
+
+        aside.toc {
+            position: sticky;
+            top: 24px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px 18px;
+            font-size: 0.85rem;
+        }
+
+        aside.toc strong {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--ink-muted);
+            margin-bottom: 14px;
+        }
+
+        aside.toc ol {
+            list-style: none;
+            counter-reset: p;
+        }
+
+        aside.toc li {
+            counter-increment: p;
+            margin-bottom: 10px;
+            padding-left: 26px;
+            position: relative;
+        }
+
+        aside.toc li::before {
+            content: counter(p, decimal-leading-zero);
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+            font-size: 0.72rem;
+            color: var(--accent);
+            top: 0.15em;
+        }
+
+        aside.toc a {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        aside.toc a:hover {
+            text-decoration: underline;
+        }
+
+        main.doc {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 36px 32px 44px;
+            box-shadow: 0 20px 40px rgba(28, 25, 23, 0.05);
+        }
+
+        @media (max-width: 720px) {
+            main.doc {
+                padding: 26px 20px 36px;
+            }
+        }
+
+        .doc-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 32px;
+            padding-bottom: 24px;
+            margin-bottom: 28px;
+            border-bottom: 2px solid var(--paper);
+            font-size: 0.9rem;
+        }
+
+        .doc-meta dt {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-muted);
+            margin-bottom: 4px;
+        }
+
+        .doc-meta dd {
+            font-weight: 600;
+        }
+
+        article.section {
+            margin-bottom: 36px;
+            scroll-margin-top: 24px;
+        }
+
+        article.section:last-child {
+            margin-bottom: 0;
+        }
+
+        article.section h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--blue);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        article.section h2 .num {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 0.02em;
+        }
+
+        article.section p {
+            color: var(--ink-muted);
+            margin-bottom: 12px;
+            font-size: 0.98rem;
+        }
+
+        article.section p:last-child {
+            margin-bottom: 0;
+        }
+
+        article.section ul {
+            margin: 12px 0 0;
+            padding-left: 1.2em;
+            color: var(--ink-muted);
+            font-size: 0.98rem;
+        }
+
+        article.section li {
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        .callout {
+            margin-top: 16px;
+            padding: 18px 20px;
+            border-left: 4px solid var(--accent);
+            background: rgba(180, 83, 9, 0.06);
+            border-radius: 0 10px 10px 0;
+        }
+
+        .callout p {
+            margin: 0;
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .muted-box {
+            margin-top: 14px;
+            padding: 16px 18px;
+            background: var(--paper);
+            border-radius: 10px;
+            font-size: 0.92rem;
+            color: var(--ink-muted);
+        }
+
+        footer.site {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 0 22px 40px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+        }
+
+        footer.site a {
+            color: var(--blue);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="page-header">
+        <div class="page-header-inner">
+            <p class="breadcrumb"><a href="index.html">Smart PDF for Normal People</a> / Legal</p>
+            <h1>Privacy overview</h1>
+            <p class="tagline">This page summarizes how privacy works for the <strong>Smart PDF for Normal People</strong> app on Apple platforms. For the developer’s full policy, see the link in Section 6.</p>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="toc" aria-label="On this page">
+            <strong>Contents</strong>
+            <ol>
+                <li><a href="#s1">Document scope</a></li>
+                <li><a href="#s2">Who provides the app</a></li>
+                <li><a href="#s3">Data collection</a></li>
+                <li><a href="#s4">Your documents</a></li>
+                <li><a href="#s5">Children &amp; rights</a></li>
+                <li><a href="#s6">Official policy &amp; changes</a></li>
+            </ol>
+        </aside>
+
+        <main class="doc">
+            <dl class="doc-meta">
+                <div>
+                    <dt>Application</dt>
+                    <dd>Smart PDF for Normal People</dd>
+                </div>
+                <div>
+                    <dt>Developer</dt>
+                    <dd>Said Lamaarague · LOOWZ STUDIO</dd>
+                </div>
+                <div>
+                    <dt>Last updated</dt>
+                    <dd>April 8, 2026</dd>
+                </div>
+            </dl>
+
+            <article class="section" id="s1">
+                <h2><span class="num">01</span> Document scope</h2>
+                <p>These notes apply only to the <strong>Smart PDF for Normal People</strong> mobile application distributed through the Apple App Store. They do not govern third-party websites, other LOOWZ products, or services operated by Apple or other companies.</p>
+                <p>By using the app, you acknowledge that distribution, device permissions, and certain platform services are subject to <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple’s Privacy Policy</a> and your own device settings.</p>
+            </article>
+
+            <article class="section" id="s2">
+                <h2><span class="num">02</span> Who provides the app</h2>
+                <p>The app is offered by the developer identified on the App Store listing (seller: <strong>Said Lamaarague</strong>). Branding and copyright notice: <strong>© LOOWZ STUDIO</strong>.</p>
+            </article>
+
+            <article class="section" id="s3">
+                <h2><span class="num">03</span> Data collection</h2>
+                <p>According to the app’s <strong>App Privacy</strong> disclosure, the developer indicates that <strong>this app does not collect data</strong> from you in the categories Apple requires developers to report. Practices may still vary by feature or OS version; always review the latest information on the App Store product page.</p>
+                <div class="callout">
+                    <p>Summary: the developer states that data is not collected from this app as described in Apple’s privacy labels.</p>
+                </div>
+                <p>We do not operate in-app advertising or account-based tracking within this static site; it contains no analytics scripts.</p>
+            </article>
+
+            <article class="section" id="s4">
+                <h2><span class="num">04</span> Your documents &amp; your device</h2>
+                <p>Smart PDF for Normal People is designed to help you work with PDFs and related files on your device. Files you import, text extracted for search, annotations, and similar content typically remain under your control within the iOS/iPadOS security model (sandbox, permissions, and backups you configure).</p>
+                <p>Deleting the app may remove app-specific data stored locally unless you use system backup or sync features; refer to Apple’s documentation for how backups and iCloud interact with app data.</p>
+                <div class="muted-box">
+                    This promotional page cannot see your PDFs or app content. Only the installed app and Apple’s platform handle those files.
+                </div>
+            </article>
+
+            <article class="section" id="s5">
+                <h2><span class="num">05</span> Children, regions, and your choices</h2>
+                <p>The app is rated <strong>4+</strong> on the App Store. Where the developer collects no personal data as labeled, there is no additional child-specific data collection described for this app through that label.</p>
+                <p>If you are in the European Economic Area, the United Kingdom, California, or other regions with privacy laws, your statutory rights apply against parties that process personal data. If no personal data is collected by the app as stated on the Store, many access or deletion requests may not apply to the developer; you can still manage data on your device and through Apple.</p>
+                <ul>
+                    <li>Review permissions in <strong>Settings</strong> on your iPhone or iPad.</li>
+                    <li>Remove the app to clear local app storage (subject to backups).</li>
+                    <li>Consult Apple’s privacy resources for App Store and device-level controls.</li>
+                </ul>
+            </article>
+
+            <article class="section" id="s6">
+                <h2><span class="num">06</span> Official developer policy &amp; updates</h2>
+                <p>The App Store listing references the developer’s privacy policy at:</p>
+                <p><a href="https://loowz.com/privacy/" target="_blank" rel="noopener noreferrer">https://loowz.com/privacy/</a></p>
+                <p>For binding legal terms, retention details, contact channels, and any future changes, rely on that policy and the information shown on the official App Store page for <strong>Smart PDF for Normal People</strong>.</p>
+                <p>We may revise this overview page from time to time. The <strong>Last updated</strong> date at the top reflects edits to this summary only.</p>
+            </article>
+        </main>
+    </div>
+
+    <footer class="site">
+        <p>© LOOWZ STUDIO · <a href="index.html">App overview</a> · <a href="https://apps.apple.com/us/app/smart-pdf-for-normal-people/id6761718062" target="_blank" rel="noopener noreferrer">App Store</a></p>
+    </footer>
+</body>
+
+</html>

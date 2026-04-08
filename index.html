@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart PDF for Normal People — import, read, and understand PDFs with Life Mode. Bills, contracts, travel docs, and forms made clear. Free on the App Store.">
+    <title>Smart PDF for Normal People | Understand PDFs</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+        :root {
+            --paper: #f6f3ed;
+            --paper-deep: #ebe6dc;
+            --ink: #1c1917;
+            --ink-muted: #57534e;
+            --accent: #b45309;
+            --accent-soft: rgba(180, 83, 9, 0.12);
+            --blue: #1e3a5f;
+            --blue-soft: rgba(30, 58, 95, 0.08);
+            --card: #fffcf7;
+            --border: rgba(28, 25, 23, 0.08);
+            --shadow: 0 24px 48px rgba(28, 25, 23, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 100% 0%, var(--blue-soft) 0%, transparent 55%),
+                radial-gradient(ellipse 60% 40% at 0% 100%, var(--accent-soft) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .grain {
+            position: fixed;
+            inset: 0;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 48px 22px 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        nav.top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 56px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .app-mark {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, var(--blue) 0%, #0f2744 100%);
+            box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-mark::before {
+            content: '';
+            position: absolute;
+            width: 68%;
+            height: 54%;
+            border-radius: 3px;
+            background: linear-gradient(180deg, #fffcf7 0%, #ebe6dc 100%);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .app-mark span {
+            position: relative;
+            z-index: 1;
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 0.58rem;
+            font-weight: 700;
+            color: var(--blue);
+            letter-spacing: 0.02em;
+            margin-top: 2px;
+        }
+
+        .brand-text {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 600;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+        }
+
+        .brand-text small {
+            display: block;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--ink-muted);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--ink-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(255, 252, 247, 0.6);
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue);
+            border-color: rgba(30, 58, 95, 0.2);
+            background: var(--card);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            margin-bottom: 72px;
+        }
+
+        @media (max-width: 880px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hero-copy h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: clamp(2.25rem, 5vw, 3.25rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.12;
+            color: var(--ink);
+            margin-bottom: 18px;
+        }
+
+        .hero-copy .lede {
+            font-size: 1.15rem;
+            color: var(--ink-muted);
+            margin-bottom: 28px;
+            max-width: 32em;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .pill {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--ink-muted);
+        }
+
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .btn-store {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--ink);
+            color: var(--paper);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 14px 26px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        .btn-store:hover {
+            transform: translateY(-2px);
+            background: var(--blue);
+            box-shadow: 0 28px 56px rgba(30, 58, 95, 0.18);
+        }
+
+        .btn-store svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .cta-note {
+            font-size: 0.88rem;
+            color: var(--ink-muted);
+        }
+
+        .hero-visual {
+            position: relative;
+            min-height: 320px;
+        }
+
+        .stack {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: min(100%, 380px);
+        }
+
+        @media (max-width: 880px) {
+            .stack {
+                position: relative;
+                right: auto;
+                top: auto;
+                transform: none;
+                margin: 0 auto;
+            }
+
+            .hero-visual {
+                min-height: 280px;
+            }
+        }
+
+        .doc-layer {
+            position: absolute;
+            width: 88%;
+            left: 6%;
+            border-radius: 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            padding: 22px 24px;
+            transition: transform 0.35s ease;
+        }
+
+        .doc-layer:nth-child(1) {
+            top: 0;
+            transform: rotate(-2deg);
+            z-index: 3;
+        }
+
+        .doc-layer:nth-child(2) {
+            top: 36px;
+            transform: rotate(1.5deg);
+            opacity: 0.92;
+            z-index: 2;
+        }
+
+        .doc-layer:nth-child(3) {
+            top: 72px;
+            transform: rotate(-1deg);
+            opacity: 0.82;
+            z-index: 1;
+        }
+
+        .stack:hover .doc-layer:nth-child(1) {
+            transform: rotate(-1deg) translateY(-4px);
+        }
+
+        .doc-bar {
+            height: 6px;
+            width: 42%;
+            background: var(--paper-deep);
+            border-radius: 3px;
+            margin-bottom: 14px;
+        }
+
+        .doc-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .doc-lines span {
+            height: 5px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--paper-deep) 0%, rgba(235, 230, 220, 0.5) 100%);
+        }
+
+        .doc-lines span:nth-child(1) { width: 100%; }
+        .doc-lines span:nth-child(2) { width: 88%; }
+        .doc-lines span:nth-child(3) { width: 72%; }
+
+        .life-badge {
+            display: inline-block;
+            margin-top: 16px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+        }
+
+        section.block {
+            margin-bottom: 64px;
+        }
+
+        section.block h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.85rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+            color: var(--ink);
+        }
+
+        section.block .sub {
+            color: var(--ink-muted);
+            font-size: 1.05rem;
+            max-width: 40em;
+            margin-bottom: 32px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px 24px;
+            box-shadow: 0 2px 0 rgba(28, 25, 23, 0.03);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            border-color: rgba(30, 58, 95, 0.15);
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--blue);
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--ink-muted);
+            line-height: 1.65;
+        }
+
+        .life-panel {
+            background: linear-gradient(135deg, var(--blue) 0%, #152a45 100%);
+            color: #e7e5e4;
+            border-radius: 20px;
+            padding: 40px 36px;
+            box-shadow: var(--shadow);
+            margin-top: 24px;
+        }
+
+        .life-panel h2 {
+            color: #fafaf9;
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.75rem;
+            margin-bottom: 14px;
+        }
+
+        .life-panel > p {
+            opacity: 0.9;
+            margin-bottom: 24px;
+            max-width: 36em;
+        }
+
+        .life-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px 24px;
+            list-style: none;
+        }
+
+        .life-list li {
+            padding-left: 22px;
+            position: relative;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .life-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.55em;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .meta-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            padding: 28px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-bottom: 48px;
+        }
+
+        .meta-item .k {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-muted);
+            margin-bottom: 4px;
+        }
+
+        .meta-item .v {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .closing {
+            text-align: center;
+            padding: 48px 24px;
+            border-radius: 20px;
+            background: var(--paper-deep);
+            border: 1px solid var(--border);
+        }
+
+        .closing p {
+            color: var(--ink-muted);
+            max-width: 28em;
+            margin: 0 auto 22px;
+            font-size: 1.05rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 56px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+            font-size: 0.88rem;
+            color: var(--ink-muted);
+        }
+
+        footer a {
+            color: var(--blue);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        footer p {
+            margin: 6px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="wrap">
+        <nav class="top" aria-label="Primary">
+            <a class="brand" href="index.html">
+                <div class="app-mark" aria-hidden="true"><span>PDF</span></div>
+                <div class="brand-text">
+                    Smart PDF for Normal People
+                    <small>Understand PDFs</small>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#life-mode">Life Mode</a>
+                <a href="privacy.html">Privacy</a>
+            </div>
+        </nav>
+
+        <header class="hero">
+            <div class="hero-copy">
+                <h1>PDFs that make sense in real life</h1>
+                <p class="lede">Import bills, receipts, contracts, bookings, and forms into one calm place. <strong>Smart PDF for Normal People</strong> helps you read, understand, and manage documents without the usual complexity—built for everyday paperwork, not expert workflows.</p>
+                <div class="pill-row">
+                    <span class="pill">iPhone &amp; iPad</span>
+                    <span class="pill">iOS 17+</span>
+                    <span class="pill">Utilities</span>
+                    <span class="pill">Fully free</span>
+                    <span class="pill">English</span>
+                </div>
+                <div class="cta-row">
+                    <a class="btn-store" href="https://apps.apple.com/us/app/smart-pdf-for-normal-people/id6761718062?uo=4" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+                        </svg>
+                        Download on the App Store
+                    </a>
+                    <span class="cta-note">Free · Designed for clarity</span>
+                </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="stack">
+                    <div class="doc-layer">
+                        <div class="doc-bar"></div>
+                        <div class="doc-lines">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="life-badge">Life Mode</span>
+                    </div>
+                    <div class="doc-layer">
+                        <div class="doc-bar" style="width:55%"></div>
+                        <div class="doc-lines">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <div class="doc-layer">
+                        <div class="doc-bar" style="width:38%"></div>
+                        <div class="doc-lines">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="meta-strip">
+            <div class="meta-item">
+                <div class="k">Seller</div>
+                <div class="v">Said Lamaarague</div>
+            </div>
+            <div class="meta-item">
+                <div class="k">Size</div>
+                <div class="v">3.8 MB</div>
+            </div>
+            <div class="meta-item">
+                <div class="k">Category</div>
+                <div class="v">Utilities</div>
+            </div>
+            <div class="meta-item">
+                <div class="k">Age</div>
+                <div class="v">4+</div>
+            </div>
+            <div class="meta-item">
+                <div class="k">Copyright</div>
+                <div class="v">© LOOWZ STUDIO</div>
+            </div>
+        </div>
+
+        <section class="block" id="features">
+            <h2>Why it feels different</h2>
+            <p class="sub">Many PDF apps center on editing tools and technical controls. This app is built around <em>clarity</em>: what the document is, what matters, and what you might do next.</p>
+            <div class="grid-3">
+                <article class="card">
+                    <h3>Import with ease</h3>
+                    <p>Add PDFs, scans, screenshots, and document images from Files, Photos, or the share sheet—everything lands in one simple library.</p>
+                </article>
+                <article class="card">
+                    <h3>Read clearly</h3>
+                    <p>Open and browse in a clean, modern reading layout with straightforward navigation and sensible organization.</p>
+                </article>
+                <article class="card">
+                    <h3>Search that sticks</h3>
+                    <p>Find files by name, extracted text, amount, date, category, or keyword so important papers surface when you need them.</p>
+                </article>
+                <article class="card">
+                    <h3>Human categories</h3>
+                    <p>Group documents the way you think: Bills, Contracts, Travel, Forms, Insurance, School, To Review, Important, and more.</p>
+                </article>
+                <article class="card">
+                    <h3>Annotate &amp; sign</h3>
+                    <p>Highlight, leave notes, and place simple signatures so the useful edits stay with the file.</p>
+                </article>
+                <article class="card">
+                    <h3>OCR for scans</h3>
+                    <p>When possible, extract text from scanned and image-based PDFs to make them easier to search and work with.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="block" id="life-mode">
+            <h2>Life Mode &amp; next steps</h2>
+            <p class="sub"><strong>Life Mode</strong> turns a dense PDF into a simplified, action-oriented summary: key dates, amounts, names, missing fields, and practical context—without reading page by page.</p>
+            <div class="life-panel">
+                <h2>What you can see at a glance</h2>
+                <p>Examples vary by document type: invoices (totals, due dates, issuer), contracts (parties, signature needs), bookings (place, time, references), forms (missing fields, completion status).</p>
+                <ul class="life-list">
+                    <li>What this document is</li>
+                    <li>What matters most</li>
+                    <li>Important dates &amp; amounts</li>
+                    <li>Names &amp; references</li>
+                    <li>Missing fields or signatures</li>
+                    <li>Suggested next action</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="closing">
+            <p>Made for people who want helpful document tools without expert-level workflows. Essential features stay free—no paywall on the basics.</p>
+            <a class="btn-store" href="https://apps.apple.com/us/app/smart-pdf-for-normal-people/id6761718062?uo=4" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+                </svg>
+                Get Smart PDF for Normal People
+            </a>
+        </section>
+
+        <footer>
+            <p>© LOOWZ STUDIO · Smart PDF for Normal People</p>
+            <p><a href="privacy.html">Privacy Policy</a> · <a href="https://loowz.com/privacy/" target="_blank" rel="noopener noreferrer">Developer privacy (LOOWZ)</a></p>
+        </footer>
+    </div>
+</body>
+
+</html>
